@@ -1,0 +1,6 @@
+{
+  "name": "Mercer & Vale Brokerage",
+  "description": "An admin-controlled luxury asset and specialty goods brokerage marketplace connecting vetted sellers and discerning buyers exclusively through licensed principal brokers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
