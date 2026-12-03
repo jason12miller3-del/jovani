@@ -47,12 +47,11 @@ export type AdminTab =
   | 'settings';
 
 const CATEGORIES = [
-  'Watches & Horology',
-  'Architectural Furniture',
-  'Precision Optics',
-  'Audiophile Hi-Fi',
-  'Culinary & Appliances',
-  'Fine Art & Objects',
+  'Konkolaattota SUV',
+  'Konkolaattota Isportii',
+  'Konkolaattota Elektirikii',
+  'Manneen Viillaa',
+  'Manneen Jireenyaa',
 ];
 
 export function AdminDashboard() {
@@ -187,7 +186,7 @@ export function AdminDashboard() {
     setProdCategory(CATEGORIES[0]);
     setProdPrice('');
     setProdCondition('Mint');
-    setProdProvenance('Consigned and authenticated by Mercer & Vale');
+    setProdProvenance('Consigned and authenticated by JoJovaniko');
     setProdAvailability('AVAILABLE');
     setProdPublished(true);
     setProdFeatured(false);

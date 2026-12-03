@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: jovani-brokerage
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /tmp/jovani-data
+      - key: UPLOADS_DIR
+        value: /tmp/jovani-uploads
+      - key: JWT_SECRET
+        generateValue: true

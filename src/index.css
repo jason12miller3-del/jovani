@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -10,15 +10,486 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: #060b10;
+    color: #e8f1f5;
+  }
+
+  body {
+    background-color: #060b10;
+    color: #e8f1f5;
   }
 
   h1, h2, .font-editorial {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  input, select, textarea {
+    color-scheme: dark;
+  }
+
+  select option {
+    background-color: #0b151e;
+    color: #e8f1f5;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Dark Obsidian & Electric Cyan Showroom Theme (CSS-only visual overhaul)
+   ========================================================================== */
+
+:root {
+  --nv-bg-canvas: #060b10;
+  --nv-bg-elevated: #0b151e;
+  --nv-bg-inset: #081017;
+  --nv-bg-muted: #0e1b26;
+  --nv-border-cyan: rgba(45, 240, 240, 0.24);
+  --nv-border-cyan-strong: rgba(45, 240, 240, 0.58);
+  --nv-border-hairline: rgba(148, 163, 184, 0.16);
+  --nv-text-primary: #f1f7fa;
+  --nv-text-secondary: #97aab9;
+  --nv-text-muted: #768a9a;
+  --nv-cyan: #2df0f0;
+  --nv-cyan-bright: #5cf8f8;
+  --nv-cyan-deep: #18c5d0;
+  --nv-ink-on-cyan: #051014;
+}
+
+/* Page canvas & atmospheric cyan lighting */
+[class~="bg-[#FAF9F7]"] {
+  background-color: var(--nv-bg-canvas);
+  background-image:
+    radial-gradient(ellipse 75% 42% at 74% 8%, rgba(45, 240, 240, 0.11), transparent 65%),
+    radial-gradient(ellipse 55% 38% at 18% 58%, rgba(20, 184, 166, 0.06), transparent 65%);
+}
+
+[class~="bg-[#FAF9F7]/95"] {
+  background-color: rgba(6, 11, 16, 0.88);
+  backdrop-filter: blur(14px);
+}
+
+[class~="bg-[#FAF9F7]/50"] {
+  background-color: rgba(8, 16, 23, 0.65);
+}
+
+/* Cards, panels, modals & secondary surfaces */
+[class~="bg-white"] {
+  background: linear-gradient(180deg, rgba(13, 24, 34, 0.92) 0%, rgba(8, 15, 22, 0.96) 100%);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(45, 240, 240, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[class~="hover:bg-white/70"]:hover {
+  background-color: rgba(16, 31, 44, 0.85);
+}
+
+[class~="bg-[#F3F1ED]"],
+[class~="bg-[#EFECE6]"],
+[class~="bg-[#EAE6DD]"] {
+  background-color: var(--nv-bg-muted);
+}
+
+/* Inset containers inside cards (inputs, callouts, table headers) */
+form [class~="bg-[#FAF9F7]"],
+div[class~="bg-[#FAF9F7]"][class~="border"],
+p[class~="bg-[#FAF9F7]"],
+tr[class~="bg-[#FAF9F7]"],
+label[class~="bg-[#FAF9F7]"],
+input[class~="bg-[#FAF9F7]"],
+select[class~="bg-[#FAF9F7]"],
+input[class~="bg-white"],
+select[class~="bg-white"],
+textarea[class~="bg-white"] {
+  background: var(--nv-bg-inset);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Typography & ink tokens */
+[class~="text-[#17191C]"] {
+  color: var(--nv-text-primary);
+}
+
+[class~="hover:text-[#17191C]"]:hover {
+  color: var(--nv-cyan-bright);
+}
+
+[class~="text-[#5D6168]"],
+[class~="text-[#6E6A63]"] {
+  color: var(--nv-text-secondary);
+}
+
+[class~="text-[#1B3B32]"] {
+  color: var(--nv-cyan);
+}
+
+/* Borders & dividers */
+[class~="border-[#E6E2DA]"] {
+  border-color: var(--nv-border-cyan);
+}
+
+[class~="divide-[#E6E2DA]"] > :not(:last-child) {
+  border-color: var(--nv-border-hairline);
+}
+
+[class~="border-t"][class~="border-[#E6E2DA]"],
+[class~="border-b"][class~="border-[#E6E2DA]"] {
+  border-color: var(--nv-border-hairline);
+}
+
+[class~="hover:border-[#17191C]/30"]:hover,
+[class~="hover:border-[#1B3B32]/40"]:hover {
+  border-color: var(--nv-border-cyan-strong);
+}
+
+/* Inputs & focus states */
+input,
+select,
+textarea {
+  color: var(--nv-text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--nv-text-muted);
+}
+
+[class~="focus:border-[#1B3B32]"]:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--nv-cyan);
+  box-shadow: 0 0 0 2px rgba(45, 240, 240, 0.18), 0 0 16px rgba(45, 240, 240, 0.14);
+}
+
+[class~="focus-visible:ring-[#1B3B32]"]:focus-visible {
+  --tw-ring-color: rgba(45, 240, 240, 0.65);
+}
+
+[class~="ring-[#1B3B32]/20"] {
+  --tw-ring-color: rgba(45, 240, 240, 0.25);
+}
+
+/* Selection */
+[class~="selection:bg-[#1B3B32]"]::selection,
+::selection {
+  background-color: var(--nv-cyan);
+  color: var(--nv-ink-on-cyan);
+}
+
+/* Status & semantic feedback colors for dark mode legibility */
+[class~="text-[#15803D]"] {
+  color: #34d399;
+}
+
+[class~="text-[#B45309]"] {
+  color: #fbbf24;
+}
+
+[class~="text-[#991B1B]"] {
+  color: #f87171;
+}
+
+[class~="bg-[#F0FDF4]"] {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+[class~="border-[#BBF7D0]"] {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+[class~="bg-[#FEF2F2]"],
+[class~="hover:bg-[#FEF2F2]"]:hover {
+  background-color: rgba(239, 68, 68, 0.13);
+}
+
+[class~="border-[#FECACA]"] {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+/* Hover backgrounds on dark rows & secondary buttons */
+[class~="hover:bg-[#FAF9F7]"]:hover,
+[class~="hover:bg-[#F3F1ED]"]:hover {
+  background-color: rgba(45, 240, 240, 0.08);
+}
+
+/* Active category / modal tabs inside muted pill bar */
+[class~="bg-[#EFECE6]"] [class~="bg-white"],
+[class~="bg-[#F3F1ED]"] [class~="bg-white"],
+[class~="bg-[#EAE6DD]"] [class~="bg-white"] {
+  background: rgba(45, 240, 240, 0.15);
+  color: var(--nv-cyan-bright);
+  border: 1px solid rgba(45, 240, 240, 0.45);
+  box-shadow: 0 0 14px rgba(45, 240, 240, 0.14);
+}
+
+/* ==========================================================================
+   Primary & Outline Cyan Buttons
+   ========================================================================== */
+
+/* Solid glowing cyan CTA buttons (Hero search, form submits, modals) */
+button[class~="bg-[#1B3B32]"],
+a[class~="bg-[#1B3B32]"] {
+  background: linear-gradient(135deg, #3bf5f5 0%, #1ed2dc 100%);
+  color: var(--nv-ink-on-cyan);
+  font-weight: 600;
+  border: 1px solid rgba(135, 252, 252, 0.65);
+  box-shadow:
+    0 0 18px rgba(45, 240, 240, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+button[class~="bg-[#1B3B32]"] *,
+a[class~="bg-[#1B3B32]"] * {
+  color: var(--nv-ink-on-cyan);
+}
+
+button[class~="bg-[#1B3B32]"]:hover:not(:disabled),
+a[class~="bg-[#1B3B32]"]:hover,
+[class~="hover:bg-[#132B24]"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6bfafa 0%, #32e5ee 100%);
+  color: var(--nv-ink-on-cyan);
+  box-shadow:
+    0 0 26px rgba(45, 240, 240, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Outline cyan pill buttons ("Explore" card buttons, secondary actions) */
+button[class~="border-[#1B3B32]"] {
+  background: rgba(8, 19, 26, 0.85);
+  color: var(--nv-text-primary);
+  border-color: rgba(45, 240, 240, 0.72);
+  box-shadow: 0 0 12px rgba(45, 240, 240, 0.16);
+}
+
+section article button[class~="border-[#1B3B32]"],
+#contact button[class~="border-[#1B3B32]"] {
+  border-radius: 9999px;
+}
+
+button[class~="border-[#1B3B32]"]:hover:not(:disabled),
+button[class~="border-[#1B3B32]"][class~="hover:bg-[#1B3B32]"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3bf5f5 0%, #1ed2dc 100%);
+  color: var(--nv-ink-on-cyan);
+  border-color: #5cf8f8;
+  box-shadow: 0 0 22px rgba(45, 240, 240, 0.45);
+}
+
+/* Featured product card CTA -> match dark cyan-bordered "Explore" pill button */
+section article button[class~="bg-[#1B3B32]"] {
+  background: rgba(8, 19, 26, 0.85);
+  color: var(--nv-text-primary);
+  border: 1px solid rgba(45, 240, 240, 0.75);
+  border-radius: 9999px;
+  padding-inline: 1.15rem;
+  box-shadow: 0 0 12px rgba(45, 240, 240, 0.18);
+}
+
+section article button[class~="bg-[#1B3B32]"] * {
+  color: var(--nv-text-primary);
+}
+
+section article button[class~="bg-[#1B3B32]"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3bf5f5 0%, #1ed2dc 100%);
+  color: var(--nv-ink-on-cyan);
+  box-shadow: 0 0 22px rgba(45, 240, 240, 0.48);
+}
+
+section article button[class~="bg-[#1B3B32]"]:hover:not(:disabled) * {
+  color: var(--nv-ink-on-cyan);
+}
+
+/* Translucent cyan-tinted active states (Auth role picker & Wishlist saved) */
+button[class~="bg-[#1B3B32]/5"],
+button[class~="bg-[#1B3B32]/10"],
+[class~="bg-[#1B3B32]/5"],
+[class~="bg-[#1B3B32]/10"] {
+  background: rgba(45, 240, 240, 0.14);
+  color: var(--nv-cyan-bright);
+  border-color: rgba(45, 240, 240, 0.65);
+  box-shadow: 0 0 14px rgba(45, 240, 240, 0.15);
+}
+
+/* Sidebar active navigation items in Admin/Buyer/Seller dashboards */
+aside nav button[class~="bg-[#1B3B32]"] {
+  background: rgba(45, 240, 240, 0.14);
+  color: var(--nv-cyan-bright);
+  border: 1px solid rgba(45, 240, 240, 0.45);
+  box-shadow: 0 0 16px rgba(45, 240, 240, 0.14);
+}
+
+aside nav button[class~="bg-[#1B3B32]"] *,
+aside nav button[class~="bg-[#1B3B32]"]:hover:not(:disabled) * {
+  color: var(--nv-cyan-bright);
+}
+
+aside nav button[class~="bg-[#1B3B32]"]:hover:not(:disabled) {
+  background: rgba(45, 240, 240, 0.2);
+  color: var(--nv-cyan-bright);
+  box-shadow: 0 0 20px rgba(45, 240, 240, 0.22);
+}
+
+/* Outgoing chat message bubbles */
+div[class~="bg-[#1B3B32]"] {
+  background: linear-gradient(135deg, rgba(22, 92, 106, 0.65) 0%, rgba(12, 54, 68, 0.85) 100%);
+  border: 1px solid rgba(45, 240, 240, 0.4);
+  color: var(--nv-text-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 12px rgba(45, 240, 240, 0.1);
+}
+
+/* ==========================================================================
+   Navbar, Hero, Cards & Footer Polish
+   ========================================================================== */
+
+header {
+  border-bottom: 1px solid rgba(45, 240, 240, 0.18);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Wide-tracked uppercase geometric wordmark matching reference header */
+header button.font-editorial {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #f4fafc;
+}
+
+/* Navbar primary CTA matching reference "Find a Vehicle" pill */
+header button[class~="bg-[#1B3B32]"] {
+  background: rgba(8, 19, 26, 0.9);
+  color: #f4fafc;
+  border: 1.5px solid #2df0f0;
+  border-radius: 9999px;
+  padding-inline: 1.25rem;
+  box-shadow: 0 0 16px rgba(45, 240, 240, 0.24);
+}
+
+header button[class~="bg-[#1B3B32]"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3bf5f5 0%, #1ed2dc 100%);
+  color: var(--nv-ink-on-cyan);
+  box-shadow: 0 0 24px rgba(45, 240, 240, 0.52);
+}
+
+/* Hero atmospheric dark showroom backdrop */
+section:first-of-type[class~="bg-white"] {
+  background:
+    radial-gradient(ellipse 65% 75% at 75% 45%, rgba(45, 240, 240, 0.16) 0%, rgba(16, 62, 74, 0.12) 45%, transparent 75%),
+    linear-gradient(180deg, #060d14 0%, #091722 60%, #070e15 100%);
+  border-bottom: 1px solid rgba(45, 240, 240, 0.2);
+  box-shadow: none;
+}
+
+/* Hero image glowing cyan frame */
+section:first-of-type[class~="bg-white"] > div > div:last-child > div {
+  border-color: rgba(45, 240, 240, 0.34);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 42px rgba(45, 240, 240, 0.16);
+}
+
+/* Section headings cyan accent rule */
+main section h2.font-editorial,
+div > section h2.font-editorial {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.45rem;
+}
+
+div > section h2.font-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3.25rem;
+  height: 2px;
+  background: linear-gradient(90deg, #2df0f0 0%, rgba(45, 240, 240, 0) 100%);
+  box-shadow: 0 0 10px rgba(45, 240, 240, 0.65);
+}
+
+/* Interactive product & service cards */
+article {
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+article:hover {
+  border-color: rgba(45, 240, 240, 0.55);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(45, 240, 240, 0.16);
+}
+
+article img {
+  transition: transform 350ms ease;
+}
+
+article:hover img {
+  transform: scale(1.03);
+}
+
+/* How-it-works / Ownership Services style cards */
+#how-it-works .grid > div {
+  background: linear-gradient(180deg, rgba(13, 26, 36, 0.9) 0%, rgba(8, 16, 23, 0.96) 100%);
+  border-color: rgba(45, 240, 240, 0.26);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(45, 240, 240, 0.08);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+#how-it-works .grid > div:hover {
+  transform: translateY(-2px);
+  border-color: rgba(45, 240, 240, 0.58);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.55),
+    0 0 26px rgba(45, 240, 240, 0.16);
+}
+
+#how-it-works .grid > div h3 {
+  color: var(--nv-cyan-bright);
+}
+
+/* Footer */
+footer[class~="bg-white"] {
+  background: #050a0f;
+  border-top: 1px solid rgba(45, 240, 240, 0.16);
+  box-shadow: none;
+}
+
+footer a:hover {
+  color: var(--nv-cyan-bright);
+}
+
+/* Modals backdrop */
+[class~="bg-black/50"] {
+  background-color: rgba(3, 8, 12, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+/* Dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060b10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(45, 240, 240, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 240, 240, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,7 +3,9 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { hashPassword } from './auth.ts';
 
-const dataDir = path.resolve(process.cwd(), 'data');
+const dataDir = process.env.DATA_DIR?.trim()
+  ? path.resolve(process.env.DATA_DIR.trim())
+  : path.resolve(process.cwd(), 'data');
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
@@ -187,7 +189,7 @@ export function seedInitialData(): void {
     adminPasswordHash,
     'ADMIN',
     '+44 20 7946 0182',
-    'Mercer & Vale Brokerage',
+    'JoJovaniko Brokerage',
     'London · Mayfair',
     'Principal Broker overseeing private consignments, valuation mandates, and buyer acquisitions.'
   );
@@ -201,7 +203,7 @@ export function seedInitialData(): void {
     '+41 22 555 0149',
     'Atelier Vance Geneva',
     'Geneva, Switzerland',
-    'Private horology and precision instrument collector.'
+    'Gurgurtuu manneen ammayyaa fi konkolaattota elektirikii qulqullina olaanaa.'
   );
   const seller1Id = Number(seller1Res.lastInsertRowid);
 
@@ -213,7 +215,7 @@ export function seedInitialData(): void {
     '+39 02 555 0193',
     'Studio Conti Milano',
     'Milan, Italy',
-    'Curator of architectural furniture, studio espresso machines, and reference audio.'
+    'Dhiyeessaa viillaalee ammayyaa fi konkolaattota isportii dhuunfaa.'
   );
   const seller2Id = Number(seller2Res.lastInsertRowid);
 
@@ -225,7 +227,7 @@ export function seedInitialData(): void {
     '+33 1 55 50 01 12',
     'Beaumont Interiors',
     'Paris, France',
-    'Architectural interior director sourcing collector pieces for private residences.'
+    'Bittuu manneen jireenyaa ammayyaa fi viillaalee qananiisaa.'
   );
   const buyer1Id = Number(buyer1Res.lastInsertRowid);
 
@@ -237,7 +239,7 @@ export function seedInitialData(): void {
     '+44 20 7946 0844',
     'Thorne Private Holdings',
     'Edinburgh, UK',
-    'Private buyer specializing in mechanical timepieces and acoustic systems.'
+    'Bittuu dhuunfaa konkolaattota elektirikii fi manneen magaalaa irraa.'
   );
   const buyer2Id = Number(buyer2Res.lastInsertRowid);
 
@@ -248,26 +250,27 @@ export function seedInitialData(): void {
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
-  const imgWatch = '/src/assets/images/product_chronograph_watch_1796200857195.jpg';
-  const imgEspresso = '/src/assets/images/product_espresso_machine_1796200857641.jpg';
-  const imgChair = '/src/assets/images/product_lounge_chair_1796200857939.jpg';
-  const imgCamera = '/src/assets/images/product_rangefinder_camera_1796200859399.jpg';
-  const imgTurntable = '/src/assets/images/product_turntable_audio_1796200858085.jpg';
+  const imgSuv = '/src/assets/images/car_silver_suv.jpg';
+  const imgVilla = '/src/assets/images/house_modern_villa.jpg';
+  const imgCoupe = '/src/assets/images/car_midnight_coupe.jpg';
+  const imgHillside = '/src/assets/images/house_hillside_residence.jpg';
+  const imgSedan = '/src/assets/images/car_graphite_sedan.jpg';
+  const imgEstate = '/src/assets/images/house_courtyard_estate.jpg';
 
   const sub1 = Number(
     insertSubmission.run(
       seller1Id,
       adminId,
-      'Aurélien Calibre 89 Mechanical Chronograph',
-      'Full-set 2022 slate-dial column-wheel chronograph in brushed 904L steel. Complete with Geneva archive extract, presentation box, and original service papers.',
-      'Watches & Horology',
-      14000,
-      14800,
+      'Konkolaataa SUV Elektirikii — Silver Crossover 2025',
+      "Konkolaataan SUV elektirikii kun mootora humna guddaa qabuu fi baatrii fageenya dheeraa deemuun kan hojjetame yoo ta'u, keessi isaa gogaa qulqullina olaanaa fi teeknooloojii nageenyaa guutuu qaba.",
+      'Konkolaattota SUV',
+      90000,
+      94500,
       10,
-      'Unpolished case, running +1s/day across all five positions.',
-      JSON.stringify([imgWatch]),
+      "Kilomeetira 1,200 qofa deeme, qorannoo mekaanikaa guutuu darbeera.",
+      JSON.stringify([imgSuv]),
       'PUBLISHED',
-      'Authenticated by horology desk; agreed listing price $14,800 with 10% brokerage mandate.'
+      "Ogeessota keenyaan qoratamee gatii $94,500 irratti mirkanaa'eera."
     ).lastInsertRowid
   );
 
@@ -275,16 +278,16 @@ export function seedInitialData(): void {
     insertSubmission.run(
       seller2Id,
       adminId,
-      'La Sinfonia Dual-Boiler Walnut Espresso Machine',
-      'Hand-assembled Milanese dual-boiler rotary-pump espresso machine clad in brushed stainless steel and oiled American walnut side panels with matching tamper.',
-      'Culinary & Appliances',
-      6000,
-      6450,
-      12,
-      'Descaled and pressure-tested January 2026. 220V EU/UK specification.',
-      JSON.stringify([imgEspresso]),
+      'Viillaa Ammayyaa Fuuldura Bishaanii — Modern Glass Villa',
+      "Viillaa abbaa darbii lamaa fuullee fi dhagaa gurraachaan ijaarame, kutaa ciisichaa afur, barkoo daakuu (infinity pool) fi mooraa bal'aa kan qabu.",
+      'Manneen Viillaa',
+      1200000,
+      1250000,
+      8,
+      'Kaartaan lafaa fi hayyamni ijaarsaa guutuun ni jira.',
+      JSON.stringify([imgVilla]),
       'PUBLISHED',
-      'Inspection complete; listed at $6,450.'
+      'Qulqullinni ijaarsaa mirkanaa\'ee gatii $1,250,000 tiin gabaaf baheera.'
     ).lastInsertRowid
   );
 
@@ -292,16 +295,16 @@ export function seedInitialData(): void {
     insertSubmission.run(
       seller2Id,
       adminId,
-      'Valkyrie Sculpted Walnut & Cognac Lounge Chair',
-      'Architectural cantilevered lounge chair crafted from kiln-dried walnut and full-grain vegetable-tanned cognac aniline leather.',
-      'Architectural Furniture',
-      8200,
-      8900,
-      12,
-      'Single-owner residential piece from Milan design studio.',
-      JSON.stringify([imgChair]),
+      'Konkolaataa Isportii — Midnight Blue Coupe',
+      "Konkolaataa isportii halluu cuquliisa dukkanaa qabu, boca qilleensa mormuu hin dandeenye, mootora humna cimaa fi teessuma isportii mijataa qabu.",
+      'Konkolaattota Isportii',
+      122000,
+      128000,
+      10,
+      'Abbaa tokkicha irraa kan dhufe, tajaajilli suphaa isaa yeroo hundaa guutuudha.',
+      JSON.stringify([imgCoupe]),
       'PUBLISHED',
-      'Verified provenance; white-glove freight quote prepared.'
+      'Ragaa abbummaa mirkanaa\'ee gatii $128,000 tiin maxxanfameera.'
     ).lastInsertRowid
   );
 
@@ -309,16 +312,16 @@ export function seedInitialData(): void {
     insertSubmission.run(
       seller1Id,
       adminId,
-      'Summit M-Brass 50mm f/1.4 Rangefinder Kit',
-      'Numbered matte-black anodized brass rangefinder body paired with matched 50mm f/1.4 apochromatic prime lens. Crisp rangefinder patch and clean optics.',
-      'Precision Optics',
-      10500,
-      11200,
-      10,
-      'Includes original brass lens hood and leather field case.',
-      JSON.stringify([imgCamera]),
+      'Mana Jireenyaa Tulluu Irraa — Hillside Residence',
+      "Mana jireenyaa ammayyaa tulluu irratti ijaarame kan balkoonii konkiriitii bal'aa, foddaa fuullee magaalaa guutuu mul'isuu fi garaajii konkolaataa lamaa qabu.",
+      'Manneen Jireenyaa',
+      950000,
+      980000,
+      8,
+      'Gibirri manaa fi sanadni abbummaa seera qabeessi guutuudha.',
+      JSON.stringify([imgHillside]),
       'PUBLISHED',
-      'Optical bench verified; listed at $11,200.'
+      'Ogeessota ijaarsaatiin ilaalamee gatii $980,000 tiin maxxanfameera.'
     ).lastInsertRowid
   );
 
@@ -326,16 +329,16 @@ export function seedInitialData(): void {
     insertSubmission.run(
       seller2Id,
       adminId,
-      'Reference Belt-Drive Walnut Audiophile Turntable',
-      'Precision CNC-machined 6061 aluminum platter and isolated outboard motor mounted on a solid American walnut plinth with gimbaled tonearm.',
-      'Audiophile Hi-Fi',
-      7000,
-      7600,
-      12,
-      'Moving-coil cartridge has under 120 hours of playback.',
-      JSON.stringify([imgTurntable]),
+      'Konkolaataa Sedan Elektirikii — Graphite Executive',
+      "Konkolaataa seedaanii elektirikii halluu giraafaayitii qabu, sagalee malee callisee kan deemu, sirna oofuu ammayyaa fi keessa bal'aa namoota shaniif mijatu.",
+      'Konkolaattota Elektirikii',
+      82000,
+      86500,
+      10,
+      'Baatriin isaa chaarjii tokkoon km 580 deema.',
+      JSON.stringify([imgSedan]),
       'PUBLISHED',
-      'Acoustic check passed; published at $7,600.'
+      'Qorannoo teeknikaa darbee gatii $86,500 tiin maxxanfameera.'
     ).lastInsertRowid
   );
 
@@ -343,16 +346,16 @@ export function seedInitialData(): void {
     insertSubmission.run(
       seller2Id,
       adminId,
-      '1968 Italian Rosewood Architectural Credenza',
-      'Restored mid-century four-door credenza with brass pulls and book-matched rosewood veneer. Ideal for executive boardrooms or private collections.',
-      'Architectural Furniture',
-      5800,
-      5400,
-      12,
-      'CITES certificate on file for pre-1975 rosewood.',
-      JSON.stringify([imgChair]),
+      'Mana Mooraa Gidduu-Galeessaa — Modern Townhouse',
+      "Mana jireenyaa ammayyaa kutaa ciisichaa sadii, kushiinaa banaa fi mooraa magariisaa naannoo magaalaa gidduu keessatti argamu.",
+      'Manneen Jireenyaa',
+      640000,
+      620000,
+      8,
+      'Kaartaan lafaa fi ragaa qulqullinaa qophaa\'aadha.',
+      JSON.stringify([imgEstate]),
       'IN_NEGOTIATION',
-      'Awaiting seller confirmation on $5,400 net valuation and crating terms.'
+      'Gurguraa waliin gatii $620,000 irratti mariin itti fufee jira.'
     ).lastInsertRowid
   );
 
@@ -360,14 +363,14 @@ export function seedInitialData(): void {
     insertSubmission.run(
       seller1Id,
       null,
-      'Geneva Observatory Brass Desk Chronometer',
-      'Eight-day marine-grade gimbaled brass desk regulator in mahogany deck box, calibrated 1974.',
-      'Watches & Horology',
-      9200,
+      'Konkolaataa SUV Luxury Hybrid 2025',
+      "Konkolaataa SUV hayibiridii qananiisaa kan boba'aa fi elektirikiin hojjetu, kilomeetira 4,500 qofa deeme fi keessa gogaa adii qabu.",
+      'Konkolaattota SUV',
+      110000,
       null,
-      12,
-      'Includes original rating certificate from Geneva.',
-      JSON.stringify([imgWatch]),
+      10,
+      'Waaraantii dhaabbataa waggaa 3 hafuu ni qaba.',
+      JSON.stringify([imgSuv]),
       'PENDING',
       ''
     ).lastInsertRowid
@@ -390,115 +393,116 @@ export function seedInitialData(): void {
       sub1,
       seller1Id,
       adminId,
-      'Aurélien Calibre 89 Chronograph',
-      'Full-set 2022 slate-dial column-wheel chronograph in brushed steel.',
-      'Brokered directly from a private Geneva collection, this Aurélien Calibre 89 mechanical chronograph features a sunray slate dial, tachymeter bezel, and sapphire exhibition caseback. Independently inspected by our horology specialist and guaranteed authentic with original papers.',
-      'Watches & Horology',
-      14800,
-      'Mint · Full Set',
-      'Private Geneva vault consignment · Archive extract verified',
+      'Konkolaataa SUV Elektirikii — Silver Crossover 2025',
+      "Konkolaataa SUV elektirikii ammayyaa kan anniisaa qusatu, haala mudaa hin qabneefi teeknooloojii nageenyaa guutuu qabu.",
+      "Konkolaataan SUV elektirikii kun mootora humna guddaa qabuu fi baatrii fageenya dheeraa deemuun kan hojjetame yoo ta'u, keessi isaa gogaa qulqullina olaanaa fi iskiriinii ammayyaatiin kan miidhagfameedha. Ogeessota konkolaataa keenyaan qoratamee ragaa abbummaa guutuu waliin bitaadhaaf qophaa'eera.",
+      'Konkolaattota SUV',
+      94500,
+      'Haaraa · Qulqullina Olaanaa',
+      "Ragaa abbummaa fi qorannoon mekaanikaa JoJovaniko tiin mirkanaa'e.",
       'AVAILABLE',
       1,
       1
     ).lastInsertRowid
   );
-  insertProductImage.run(p1, imgWatch, 1, 0);
-  insertProductImage.run(p1, imgCamera, 0, 1);
+  insertProductImage.run(p1, imgSuv, 1, 0);
+  insertProductImage.run(p1, imgSedan, 0, 1);
 
   const p2 = Number(
     insertProduct.run(
       sub2,
       seller2Id,
       adminId,
-      'La Sinfonia Dual-Boiler Espresso',
-      'Handcrafted Italian dual-boiler brushed steel & walnut espresso machine.',
-      'Built in small batches in Milan, the La Sinfonia pairs PID-regulated dual stainless steel boilers with sculpted walnut paddles and dual pressure gauges. Serviced, pressure-calibrated, and ready for immediate crated dispatch through our brokerage logistics desk.',
-      'Culinary & Appliances',
-      6450,
-      'Near Mint · Serviced',
-      'Milanese architectural studio · 2026 bench certification',
+      'Viillaa Ammayyaa Fuuldura Bishaanii — Modern Glass Villa',
+      "Viillaa abbaa darbii lamaa fuullee fi dhagaa gurraachaan ijaarame, barkoo daakuu fi mooraa bal'aa kan qabu.",
+      "Viillaan ammayyaa kun kutaa ciisichaa afur, kutaa keessummootaa bal'aa fuullee guddaan marfame, kushiinaa ammayyaa fi barkoo bishaanii (infinity pool) ifa bishaan jalaa qabu of keessaa qaba. Naannoo tasgabbii fi nageenya olaanaa qabu keessatti kan argamu yoo ta'u, sanadni lafaa fi ijaarsaa isaa guutummaatti mirkanaa'eera.",
+      'Manneen Viillaa',
+      1250000,
+      'Ijaarsa Haaraa · Xumura Olaanaa',
+      "Kaartaan lafaa fi hayyamni ijaarsaa seera qabeessi birookarii keenyaan mirkanaa'eera.",
       'AVAILABLE',
       1,
       1
     ).lastInsertRowid
   );
-  insertProductImage.run(p2, imgEspresso, 1, 0);
+  insertProductImage.run(p2, imgVilla, 1, 0);
+  insertProductImage.run(p2, imgEstate, 0, 1);
 
   const p3 = Number(
     insertProduct.run(
       sub3,
       seller2Id,
       adminId,
-      'Valkyrie Sculpted Walnut Lounge Chair',
-      'Architectural walnut frame upholstered in full-grain cognac aniline leather.',
-      'A commanding centerpiece for modern living spaces or executive studies. The sculpted steam-bent walnut frame supports hand-stitched vegetable-tanned cognac cushions with supple patina and zero structural wear.',
-      'Architectural Furniture',
-      8900,
-      'Excellent · Original Leather',
-      'Private Milan residence · White-glove insured transport available',
+      'Konkolaataa Isportii — Midnight Blue Coupe',
+      "Konkolaataa isportii halluu cuquliisa dukkanaa qabu, saffisa olaanaa fi bifa ammayyaatiin hojjetame.",
+      "Konkolaataan isportii Midnight Coupe kun boca qilleensa mormuu hin dandeenye, mootora humna cimaa fi teessuma isportii mijataa qaba. Kilomeetira xiqqoo qofa kan deeme yoo ta'u, tajaajilli suphaa yeroo hundaa dhaabbata beekamaadhaan kan raawwatameefidha.",
+      'Konkolaattota Isportii',
+      128000,
+      'Mudaa Hin Qabne · Kilomeetira Xiqqoo',
+      'Abbaa tokkicha irraa kan dhufe · Seenaan suphaa isaa guutuudha.',
       'AVAILABLE',
       1,
       1
     ).lastInsertRowid
   );
-  insertProductImage.run(p3, imgChair, 1, 0);
+  insertProductImage.run(p3, imgCoupe, 1, 0);
 
   const p4 = Number(
     insertProduct.run(
       sub4,
       seller1Id,
       adminId,
-      'Summit M-Brass 50mm Rangefinder',
-      'Limited matte-black brass rangefinder body with 50mm f/1.4 prime lens.',
-      'Precision mechanical rangefinder finished in matte black lacquer over solid brass, showing subtle brassing at the strap lugs. Optical alignment, shutter curtains, and aperture detents verified at our Zurich partner workshop.',
-      'Precision Optics',
-      11200,
-      'Collector Grade · Boxed',
-      'Single-owner collector kit · Optical certificate included',
+      'Mana Jireenyaa Tulluu Irraa — Hillside Residence',
+      "Mana jireenyaa ammayyaa balkoonii bal'aa fi foddaa fuullee magaalaa guutuu mul'isu qabu.",
+      "Manni jireenyaa kun tulluu irratti bifa ammayyaatiin kan ijaarame yoo ta'u, balkoonii konkiriitii bal'aa, kutaa jireenyaa ifa uumamaa gahaa argatu fi iddoo dhaabbii konkolaataa lamaa qaba. Qulqullinni ijaarsa isaa fi ragaa abbummaa isaa ogeessota keenyaan mirkanaa'eera.",
+      'Manneen Jireenyaa',
+      980000,
+      "Baay'ee Gaarii · Qophaa'aa",
+      'Sanadni abbummaa fi gibirri manaa kaffalamee xumurameera.',
       'RESERVED',
       1,
       0
     ).lastInsertRowid
   );
-  insertProductImage.run(p4, imgCamera, 1, 0);
+  insertProductImage.run(p4, imgHillside, 1, 0);
 
   const p5 = Number(
     insertProduct.run(
       sub5,
       seller2Id,
       adminId,
-      'Reference Belt-Drive Walnut Turntable',
-      'Machined aluminum platter & isolated motor on solid American walnut.',
-      'Engineered for vanishingly low noise floor and pinpoint speed stability, this belt-drive reference turntable combines an 11kg damped aluminum platter, precision gimbal tonearm, and solid walnut plinth.',
-      'Audiophile Hi-Fi',
-      7600,
-      'Mint · <120 Hours',
-      'Acoustically tested · Custom flight case included',
+      'Konkolaataa Sedan Elektirikii — Graphite Executive',
+      "Konkolaataa seedaanii elektirikii halluu giraafaayitii qabu, imala hojii fi maatii gidduu-galeessaaf mijataa.",
+      "Konkolaataan sedan elektirikii kun sagalee malee callisee kan deemu, sirna oofuu ammayyaa fi keessa bal'aa namoota shaniif mijatu qaba. Baatriin isaa chaarjii tokkoon fageenya dheeraa kan deemuufi dhiyeenya qorannoo mekaanikaa darbeedha.",
+      'Konkolaattota Elektirikii',
+      86500,
+      'Haaraa · Qulqullina Olaanaa',
+      'Birookarii keenyaan qoratame · Waraqaa ragaa guutuu waliin.',
       'AVAILABLE',
       1,
       0
     ).lastInsertRowid
   );
-  insertProductImage.run(p5, imgTurntable, 1, 0);
+  insertProductImage.run(p5, imgSedan, 1, 0);
 
   const p6 = Number(
     insertProduct.run(
       null,
       seller2Id,
       adminId,
-      '1974 Atelier Milanese Espresso Barista Set',
-      'Restored commercial lever espresso set acquired through private brokerage.',
-      'Archival Italian lever machine and matching brass doser grinder restored to factory tolerances and placed with a private Paris architectural studio.',
-      'Culinary & Appliances',
-      8900,
-      'Restored Archival',
-      'Private Milan collection · Completed brokerage sale',
+      'Mana Mooraa Ammayyaa — Courtyard Glass Estate',
+      "Mana qananiisaa muka dukkanaa fi fuulleen ijaarame kan mooraa bal'aa qabu (kan gurgurame).",
+      "Manni mooraa ammayyaa kun muka qulqullina olaanaa fi fuullee bal'aadhaan kan ijaarame yoo ta'u, iddoo jireenyaa tasgabbii qabu, mooraa magariisaa fi daandii konkolaataa ifa ammayyaan miidhagfame qaba. Waliigalteen gurgurtaa isaa karaa birookarii keenyaatiin milkaa'inaan xumurameera.",
+      'Manneen Viillaa',
+      1450000,
+      'Gurgurame · Seenaa Qabeessa',
+      'Gurgurtaa dhuunfaa birookarii keenyaatiin xumurame.',
       'SOLD',
       1,
       0
     ).lastInsertRowid
   );
-  insertProductImage.run(p6, imgEspresso, 1, 0);
+  insertProductImage.run(p6, imgEstate, 1, 0);
 
   // Conversations (strictly Admin <-> Seller or Admin <-> Buyer)
   const insertConv = db.prepare(`
@@ -515,7 +519,7 @@ export function seedInitialData(): void {
       adminId,
       seller1Id,
       'SELLER',
-      'Mandate: Geneva Observatory Desk Chronometer',
+      'Mandate: Konkolaataa SUV Luxury Hybrid 2025',
       sub7,
       null
     ).lastInsertRowid
@@ -523,7 +527,7 @@ export function seedInitialData(): void {
   insertMsg.run(
     convSeller1,
     seller1Id,
-    'Hello Arthur, I have submitted the 1974 Geneva Observatory Brass Chronometer for evaluation. I am targeting $9,200 gross.',
+    'Akkam Arthur, konkolaataa SUV Hybrid 2025 qorannoo fi gurgurtaaf dhiyeesseera. Gatiin yaade $110,000 dha.',
     null,
     sub7,
     1
@@ -531,7 +535,7 @@ export function seedInitialData(): void {
   insertMsg.run(
     convSeller1,
     adminId,
-    'Thank you Elena. Our horology desk has received the photos and rating certificate. I will review the archive serial numbers and send our valuation proposal shortly.',
+    'Galatoomi Elena. Suuraa fi ragaa konkolaataa arganneerra. Ogeessonni keenya qoratanii tilmaama gatii siif ergu.',
     null,
     sub7,
     0
@@ -542,7 +546,7 @@ export function seedInitialData(): void {
       adminId,
       seller2Id,
       'SELLER',
-      'Price Negotiation: 1968 Rosewood Credenza',
+      'Marii Gatii: Mana Mooraa Gidduu-Galeessaa',
       sub6,
       null
     ).lastInsertRowid
@@ -550,7 +554,7 @@ export function seedInitialData(): void {
   insertMsg.run(
     convSeller2,
     adminId,
-    'Julian, based on comparable Milan auctions this quarter, we recommend listing the 1968 credenza at $5,400 with a 12% brokerage fee. Please confirm if these terms work.',
+    'Julian, gabaa ammaa irratti hundaa\'uun mana kana gatii $620,000 tiin dhiyeessuu gorsina. Waliigaltuu?',
     null,
     sub6,
     0
@@ -561,7 +565,7 @@ export function seedInitialData(): void {
       adminId,
       buyer1Id,
       'BUYER',
-      'Acquisition Inquiry: Valkyrie Lounge Chair',
+      'Gaaffii Bittaa: Konkolaataa Isportii Midnight Blue Coupe',
       null,
       p3
     ).lastInsertRowid
@@ -569,7 +573,7 @@ export function seedInitialData(): void {
   insertMsg.run(
     convBuyer1,
     buyer1Id,
-    'Good afternoon, I would like to confirm freight lead time to Paris for the Valkyrie Walnut Lounge Chair and whether the $8,900 listing includes crating.',
+    'Akkam ooltan, konkolaataa Midnight Blue Coupe kana ilaaluuf yoom dhufuu danda\'a? Geejjibni gara Paarisii jiraa?',
     p3,
     null,
     1
@@ -577,7 +581,7 @@ export function seedInitialData(): void {
   insertMsg.run(
     convBuyer1,
     adminId,
-    'Bonjour Claire. Insured white-glove transport to Paris takes 5 business days and custom wooden crating is included in our brokerage fee. Shall I prepare an acquisition agreement?',
+    'Akkam Claire. Konkolaataan kun qophaa\'aadha; geejjibni wabii guutuu qabu guyyoota hojii 5 keessatti ni raawwatama.',
     p3,
     null,
     0
@@ -588,7 +592,7 @@ export function seedInitialData(): void {
       adminId,
       buyer2Id,
       'BUYER',
-      'Inquiry: Summit M-Brass 50mm Rangefinder',
+      'Gaaffii: Mana Jireenyaa Tulluu Irraa (Hillside Residence)',
       null,
       p4
     ).lastInsertRowid
@@ -596,7 +600,7 @@ export function seedInitialData(): void {
   insertMsg.run(
     convBuyer2,
     buyer2Id,
-    'Hello Arthur, I submitted a formal purchase request on the Summit M-Brass kit at $10,950. Please let me know when escrow details are ready.',
+    'Akkam Arthur, Mana Jireenyaa Tulluu Irraa irratti gaaffii bittaa $960,000 dhiyeesseera. Sanada abbummaa naaf mirkaneessaa.',
     p4,
     null,
     0
@@ -614,9 +618,9 @@ export function seedInitialData(): void {
       buyer2Id,
       p4,
       adminId,
-      10950,
-      'Ready for immediate wire transfer once optical certificate scan is confirmed.',
-      'Coordinating final net price confirmation with consignor.',
+      960000,
+      'Erga sanadni abbummaa mirkanaa\'ee booda kaffaltii baankiitiin raawwachuuf qophiidha.',
+      'Gurguraa waliin gatii dhumaa irratti mari\'achaa jirra.',
       'NEGOTIATING'
     ).lastInsertRowid
   );
@@ -626,9 +630,9 @@ export function seedInitialData(): void {
       buyer1Id,
       p6,
       adminId,
-      8900,
-      'Full asking price offer including Paris white-glove delivery.',
-      'Escrow funded and delivery scheduled.',
+      1450000,
+      'Gatii guutuudhaan Mana Mooraa Ammayyaa bituuf waliigaleera.',
+      'Kaffaltiin xumuramee dabarsi abbummaa raawwatameera.',
       'COMPLETED'
     ).lastInsertRowid
   );
@@ -645,11 +649,11 @@ export function seedInitialData(): void {
     buyer1Id,
     seller2Id,
     adminId,
-    8900,
-    1068,
-    7832,
+    1450000,
+    116000,
+    1334000,
     'COMPLETED',
-    'Settled via escrow; insured white-glove delivery completed to Paris.'
+    'Kaffaltiin eegamee dabarsi abbummaa manaa milkaa\'inaan xumurameera.'
   );
 
   // Sample wishlist
@@ -669,32 +673,32 @@ export function seedInitialData(): void {
   `);
   insertNotif.run(
     adminId,
-    'New Seller Submission',
-    'Elena Vance submitted Geneva Observatory Brass Desk Chronometer for valuation.',
+    'Dhiyeessii Gurguraa Haaraa',
+    'Elena Vance konkolaataa SUV Luxury Hybrid 2025 qorannoof ergite.',
     'SUBMISSION',
     'submissions',
     0
   );
   insertNotif.run(
     adminId,
-    'Purchase Request Active',
-    'David Thorne submitted an offer of $10,950 for Summit M-Brass 50mm Rangefinder.',
+    'Gaaffii Bittaa Haaraa',
+    'David Thorne Mana Jireenyaa Tulluu Irraa irratti gatii $960,000 dhiyeesse.',
     'REQUEST',
     'requests',
     0
   );
   insertNotif.run(
     seller1Id,
-    'Submission Under Review',
-    'Broker Arthur Mercer replied regarding your Geneva Observatory Brass Desk Chronometer.',
+    'Dhiyeessiin Qorannoo Irra Jira',
+    'Birookarii Arthur Mercer konkolaataa SUV Luxury Hybrid 2025 irratti deebii siif erge.',
     'MESSAGE',
     'messages',
     0
   );
   insertNotif.run(
     buyer2Id,
-    'Negotiation In Progress',
-    'Your purchase request #' + req1 + ' for Summit M-Brass 50mm Rangefinder is in negotiation.',
+    'Mariin Gatii Itti Fufee Jira',
+    'Gaaffiin bittaa kee #' + req1 + ' Mana Jireenyaa Tulluu Irraa irratti marii irra jira.',
     'REQUEST',
     'requests',
     0
@@ -707,22 +711,22 @@ export function seedInitialData(): void {
   insertActivity.run(
     adminId,
     'LISTING_PUBLISHED',
-    'Published Aurélien Calibre 89 Chronograph ($14,800) to public marketplace.'
+    'Konkolaataa SUV Elektirikii — Silver Crossover 2025 ($94,500) gabaaf maxxanfame.'
   );
   insertActivity.run(
     adminId,
     'TRANSACTION_COMPLETED',
-    'Completed brokerage settlement for Valkyrie Sculpted Walnut Lounge Chair ($8,900).'
+    'Waliigalteen gurgurtaa Mana Mooraa Ammayyaa ($1,450,000) milkaa\'inaan xumurame.'
   );
   insertActivity.run(
     seller1Id,
     'SUBMISSION_CREATED',
-    'Elena Vance submitted Geneva Observatory Brass Desk Chronometer for review.'
+    'Elena Vance konkolaataa SUV Luxury Hybrid 2025 qorannoof dhiyeessite.'
   );
   insertActivity.run(
     buyer2Id,
     'PURCHASE_REQUEST_CREATED',
-    'David Thorne placed a $10,950 purchase request on Summit M-Brass 50mm Rangefinder.'
+    'David Thorne Mana Jireenyaa Tulluu Irraa irratti gaaffii bittaa $960,000 galche.'
   );
 }
 

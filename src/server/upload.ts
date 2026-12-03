@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import multer from 'multer';
 
-export const uploadsDir = path.resolve(process.cwd(), 'uploads');
+export const uploadsDir = process.env.UPLOADS_DIR?.trim()
+  ? path.resolve(process.env.UPLOADS_DIR.trim())
+  : path.resolve(process.cwd(), 'uploads');
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }

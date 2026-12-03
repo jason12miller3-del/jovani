@@ -31,12 +31,11 @@ interface SellerDashboardProps {
 }
 
 const CATEGORIES = [
-  'Watches & Horology',
-  'Architectural Furniture',
-  'Precision Optics',
-  'Audiophile Hi-Fi',
-  'Culinary & Appliances',
-  'Fine Art & Objects',
+  'Konkolaattota SUV',
+  'Konkolaattota Isportii',
+  'Konkolaattota Elektirikii',
+  'Manneen Viillaa',
+  'Manneen Jireenyaa',
 ];
 
 function SubmissionStatusText({ status }: { status: SellerSubmission['status'] }) {

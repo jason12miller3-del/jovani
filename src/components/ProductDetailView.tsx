@@ -242,7 +242,7 @@ export function ProductDetailView({
               <div>
                 <div className="text-xs text-[#5D6168]">Provenance Summary</div>
                 <div className="font-medium text-[#17191C] mt-0.5">
-                  {product.provenance_notes || 'Verified by Mercer & Vale'}
+                  {product.provenance_notes || 'Verified by JoJovaniko'}
                 </div>
               </div>
             </div>
@@ -282,7 +282,7 @@ export function ProductDetailView({
               <strong className="text-[#17191C]">
                 {product.broker_name || 'Principal Broker'}
               </strong>{' '}
-              ({product.broker_company || 'Mercer & Vale'}). Seller identity remains
+              ({product.broker_company || 'JoJovaniko'}). Seller identity remains
               strictly confidential; all negotiations pass through the broker.
             </span>
           </div>

@@ -51,7 +51,7 @@ async function startServer(): Promise<void> {
   server.on('upgrade', handleUpgrade);
 
   server.listen(port, '0.0.0.0', () => {
-    console.log(`Mercer & Vale Brokerage server listening on http://0.0.0.0:${port}`);
+    console.log(`JoJovaniko Brokerage server listening on http://0.0.0.0:${port}`);
   });
 }
 

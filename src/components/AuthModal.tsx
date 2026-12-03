@@ -98,7 +98,7 @@ export function AuthModal({
               className="font-editorial text-2xl font-semibold text-[#17191C]"
             >
               {mode === 'login'
-                ? 'Sign In to Mercer & Vale'
+                ? 'Sign In to JoJovaniko'
                 : mode === 'register'
                   ? 'Open a Brokerage Account'
                   : 'Initialize Principal Broker'}

@@ -394,7 +394,7 @@ export function ChatWorkspace({ initialConversationId = null }: ChatWorkspacePro
                   <div className="text-sm font-semibold text-[#17191C] truncate">
                     {user?.role === 'ADMIN'
                       ? `${activeConversation.participant_name} (${activeConversation.participant_role})`
-                      : `${activeConversation.admin_name || 'Principal Broker'} · Mercer & Vale`}
+                      : `${activeConversation.admin_name || 'Principal Broker'} · JoJovaniko`}
                   </div>
                   <div className="text-xs text-[#5D6168] truncate">
                     {activeConversation.subject}

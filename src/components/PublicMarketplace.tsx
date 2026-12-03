@@ -112,12 +112,12 @@ export function PublicMarketplace({
               className="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] tracking-tight text-[#17191C]"
               style={{ textWrap: 'balance' }}
             >
-              Curated acquisitions represented solely by principal brokers.
+              Qabeenya filatamoo birookarii olaanaatiin qofa dhiyaatan.
             </h1>
             <p className="text-base text-[#5D6168] leading-relaxed max-w-xl">
-              Mercer &amp; Vale verifies provenance, negotiates valuation terms directly
-              with consignors, and manages confidential settlement for collectors. Buyers
-              and sellers never transact unmediated.
+              JoJovaniko ragaa abbummaa fi qulqullina manneen ammayyaa akkasumas
+              konkolaattota qananiisaa mirkaneessuun, gatii isaanii gurguraa waliin
+              mari&apos;atee kaffaltii nageenyaa fi iccitiin eegame bitootaaf raawwata.
             </p>
 
             {/* Hero Search Bar */}
@@ -131,7 +131,7 @@ export function PublicMarketplace({
                   type="text"
                   value={heroSearch}
                   onChange={(e) => setHeroSearch(e.target.value)}
-                  placeholder="Search timepieces, furniture, optics, audio..."
+                  placeholder="Manneen, viillaa, konkolaattota SUV, sedan barbaadi..."
                   aria-label="Search marketplace listings"
                   className="w-full pl-10 pr-4 py-3 text-sm bg-[#FAF9F7] border border-[#E6E2DA] rounded-lg focus:outline-none focus:border-[#1B3B32]"
                 />
@@ -165,8 +165,8 @@ export function PublicMarketplace({
           <div className="lg:col-span-6">
             <div className="h-full min-h-[300px] lg:min-h-[420px] rounded-xl overflow-hidden border border-[#E6E2DA] bg-[#F3F1ED]">
               <ResilientImage
-                src="/src/assets/images/hero_brokerage_gallery_1796200855998.jpg"
-                alt="Mercer & Vale private viewing gallery and brokerage salon"
+                src="/src/assets/images/hero_houses_cars.jpg"
+                alt="Viillaa ammayyaa fi konkolaataa SUV elektirikii agarsiisa JoJovaniko"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -183,7 +183,7 @@ export function PublicMarketplace({
                 Featured Mandate Offerings
               </h2>
               <p className="text-sm text-[#5D6168] mt-1">
-                Priority consignments inspected and priced in collaboration with our specialist desk.
+                Manneen fi konkolaattota filatamoo ogeessota keenyaan qoratamanii gabaaf dhiyaatan.
               </p>
             </div>
             <button
@@ -259,7 +259,7 @@ export function PublicMarketplace({
                 Published Brokerage Catalog
               </h2>
               <p className="text-sm text-[#5D6168] mt-1">
-                Recently published listings approved by our brokerage desk. Filter by category, price, or availability.
+                Manneen fi konkolaattota dhiyeenya birookarii keenyaan mirkanaa&apos;anii gabaaf bahan. Gosa, gatii fi haala argama isaaniitiin calali.
               </p>
             </div>
             <div className="text-xs text-[#5D6168] tabular-nums">
@@ -457,29 +457,29 @@ export function PublicMarketplace({
             How the Brokerage Service Works
           </h2>
           <p className="text-sm text-[#5D6168] mt-2 leading-relaxed">
-            Unlike open peer-to-peer marketplaces, every submission, negotiation, and
-            transfer is strictly controlled by our principal brokers to protect asset
-            authenticity and client confidentiality.
+            Gabaalee biroo irraa adda ta&apos;uun, dhiyeessiin manneenii fi konkolaattotaa,
+            mariin gatii fi waliigalteen hunduu qulqullinaa fi iccitii maamiltootaa eeguuf
+            to&apos;annoo birookarii olaanaa keenyaan raawwatama.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
-              num: '01. Seller Submission',
-              desc: 'Asset owners register and submit item specifications, expected price, and high-resolution photographs directly to the Principal Broker.',
+              num: '01. Dhiyeessii Gurguraa',
+              desc: "Abbaan manaa ykn konkolaataa galmaa'ee ibsa guutuu, gatii yaadame fi suuraa qulqullina olaanaa qabu Birookarii Olaanaaf erga.",
             },
             {
-              num: '02. Valuation & Mandate',
-              desc: 'Our broker negotiates selling terms and reserve valuation privately with the seller before approving any public offering.',
+              num: '02. Tilmaamaa fi Waliigaltee',
+              desc: "Birookariin keenya gurguraa waliin haala gurgurtaa fi gatii irratti iccitiin erga mari'atee booda gabaaf akka bahu mirkaneessa.",
             },
             {
-              num: '03. Curated Publication',
-              desc: 'Only the administrator creates and publishes official marketplace listings, keeping consignor identities strictly confidential.',
+              num: '03. Maxxansa Qulqulluu',
+              desc: "Birookarii qofatu manneenii fi konkolaattota mirkanaa'an gabaaf maxxansa; eenyummaan gurguraa iccitiin eegama.",
             },
             {
-              num: '04. Brokered Settlement',
-              desc: 'Buyers chat with the broker and submit purchase requests. The broker coordinates both sides, manages escrow, and marks the asset sold.',
+              num: '04. Xumura Bittaa Amansiisaa',
+              desc: "Bitoonni birookarii waliin haasa'anii gaaffii bittaa dhiyeessu. Birookariin gama lachuu qindeessee kaffaltii fi dabarsa abbummaa raawwata.",
             },
           ].map((step) => (
             <div
@@ -500,14 +500,13 @@ export function PublicMarketplace({
       >
         <div className="lg:col-span-7 space-y-4">
           <h2 className="font-editorial text-3xl font-semibold text-[#17191C]">
-            About Mercer &amp; Vale Brokerage
+            About JoJovaniko Brokerage
           </h2>
           <p className="text-sm text-[#5D6168] leading-relaxed max-w-2xl">
-            Founded as a discreet private-client brokerage house, Mercer &amp; Vale
-            specializes in fine mechanical horology, architectural furniture, precision
-            optics, and reference culinary and acoustic instruments. Every listing is
-            mandated exclusively through our desk, guaranteeing vetted provenance for
-            buyers and qualified counterparties for sellers.
+            Dhaabbata birookarii dhuunfaa amanamaa ta&apos;uun kan hundeeffame JoJovaniko,
+            gurgurtaa fi bittaa manneen jireenyaa ammayyaa, viillaalee qananiisaa, akkasumas
+            konkolaattota elektirikii, SUV fi isportii irratti xiyyeeffata. Qabeenyi hundi
+            qulqullinaa fi ragaa abbummaa isaa mirkaneessuun bitaa fi gurguraa amanamoo walitti fida.
           </p>
           <div className="pt-2 flex flex-wrap gap-3">
             <button
@@ -570,7 +569,7 @@ export function PublicMarketplace({
       {/* Footer */}
       <footer className="border-t border-[#E6E2DA] bg-white">
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5D6168]">
-          <span>&copy; 2026 Mercer &amp; Vale Brokerage Ltd. All rights reserved.</span>
+          <span>&copy; 2026 JoJovaniko Brokerage Ltd. All rights reserved.</span>
           <div className="flex items-center gap-6">
             <a href="#catalog" className="hover:text-[#17191C]">
               Catalog

@@ -24,7 +24,7 @@ export function Navbar({
           onClick={() => onNavigateMarketplace()}
           className="font-editorial text-2xl font-semibold tracking-tight text-[#17191C] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3B32] rounded"
         >
-          Mercer &amp; Vale
+          JoJovaniko
         </button>
 
         {/* Zone 2: 4 concise single-line text nav links */}

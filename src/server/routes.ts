@@ -171,7 +171,7 @@ apiRouter.post('/auth/admin-claim', (req: Request, res: Response) => {
     const insertRes = db
       .prepare(
         `INSERT INTO users (name, email, password_hash, role, company, location)
-         VALUES (?, ?, ?, 'ADMIN', 'Mercer & Vale Brokerage', 'London · Mayfair')`
+         VALUES (?, ?, ?, 'ADMIN', 'JoJovaniko Brokerage', 'London · Mayfair')`
       )
       .run(cleanName, cleanEmail, hashed);
     adminRow = db
@@ -263,7 +263,7 @@ apiRouter.post('/auth/register', (req: Request, res: Response) => {
 
   createNotification(
     userRow.id,
-    'Welcome to Mercer & Vale Brokerage',
+    'Welcome to JoJovaniko Brokerage',
     role === 'SELLER'
       ? 'Your consignor account is active. Submit asset details or message our Principal Broker directly.'
       : 'Your private buyer account is active. Save listings to your wishlist or submit acquisition inquiries through our broker desk.',
@@ -1714,7 +1714,7 @@ apiRouter.post(
         finalCategory,
         finalPrice,
         (conditionGrade || 'Broker Authenticated').trim(),
-        (provenanceNotes || 'Consigned and verified via Mercer & Vale').trim(),
+        (provenanceNotes || 'Consigned and verified via JoJovaniko').trim(),
         publishFlag,
         isFeatured ? 1 : 0
       );
@@ -2164,7 +2164,7 @@ apiRouter.patch(
           dealPrice,
           commission,
           payout,
-          nextNotes || 'Completed through Mercer & Vale brokerage settlement.'
+          nextNotes || 'Completed through JoJovaniko brokerage settlement.'
         );
       }
 
